@@ -64,7 +64,7 @@ class _JobApplicationsPageState extends State<JobApplicationsPage> {
     );
     if (confirmed == true && mounted) {
       final deleted = await widget.viewModel.delete(item.id);
-      if (mounted && !deleted)
+      if (mounted && !deleted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -73,6 +73,7 @@ class _JobApplicationsPageState extends State<JobApplicationsPage> {
             ),
           ),
         );
+      }
     }
   }
 
@@ -81,10 +82,11 @@ class _JobApplicationsPageState extends State<JobApplicationsPage> {
     final uri = Uri.tryParse(value);
     if (uri == null ||
         !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Could not open the job link.')),
         );
+      }
     }
   }
 
@@ -312,7 +314,7 @@ class _JobApplicationsPageState extends State<JobApplicationsPage> {
     itemCount: viewModel.items.length + (viewModel.hasMore ? 1 : 0),
     separatorBuilder: (_, __) => const SizedBox(height: 10),
     itemBuilder: (context, index) {
-      if (index == viewModel.items.length)
+      if (index == viewModel.items.length) {
         return Center(
           child: TextButton.icon(
             onPressed: viewModel.isLoading ? null : viewModel.loadMore,
@@ -320,6 +322,7 @@ class _JobApplicationsPageState extends State<JobApplicationsPage> {
             label: const Text('Load more'),
           ),
         );
+      }
       final item = viewModel.items[index];
       return Container(
         padding: const EdgeInsets.all(16),

@@ -26,10 +26,12 @@ final class Authenticate {
   }
 
   ValidationFailure? _validate(String email, String password) {
-    if (!email.contains('@') || email.trim().length > 320)
+    if (!email.contains('@') || email.trim().length > 320) {
       return const ValidationFailure('Enter a valid email address.');
-    if (password.length < 6 || password.length > 72)
+    }
+    if (password.length < 6 || password.length > 72) {
       return const ValidationFailure('Password must be 6 to 72 characters.');
+    }
     return null;
   }
 }

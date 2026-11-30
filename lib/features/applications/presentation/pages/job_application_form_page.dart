@@ -4,7 +4,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../domain/entities/application_draft.dart';
 import '../../domain/entities/job_application.dart';
-import '../../domain/repositories/job_application_repository.dart';
 import '../providers/job_application_view_model.dart';
 
 class JobApplicationFormPage extends StatefulWidget {
@@ -100,8 +99,9 @@ class _JobApplicationFormPageState extends State<JobApplicationFormPage> {
       notes: _notes.text.trim(),
     );
     if (await widget.viewModel.save(draft, current: widget.application) &&
-        mounted)
+        mounted) {
       Navigator.of(context).pop(true);
+    }
   }
 
   @override
@@ -198,7 +198,7 @@ class _JobApplicationFormPageState extends State<JobApplicationFormPage> {
             _label('Status'),
             const SizedBox(height: 8),
             DropdownButtonFormField<ApplicationStatus>(
-              value: _status,
+              initialValue: _status,
               decoration: const InputDecoration(),
               items: ApplicationStatus.values
                   .map(

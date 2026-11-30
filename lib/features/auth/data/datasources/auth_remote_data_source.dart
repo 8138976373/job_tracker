@@ -40,6 +40,7 @@ final class AuthRemoteDataSource {
       userId: session.userId,
       email: session.email,
       expiresAt: session.expiresAt.toIso8601String(),
+      refreshToken: response['refreshToken'] as String?,
     );
     return session;
   }

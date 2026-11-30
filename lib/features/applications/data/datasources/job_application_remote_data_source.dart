@@ -2,7 +2,6 @@ import '../../../../core/network/api_client.dart';
 import '../../domain/entities/application_draft.dart';
 import '../../domain/entities/application_page.dart';
 import '../../domain/entities/job_application.dart';
-import '../../domain/repositories/job_application_repository.dart';
 import '../models/job_application_model.dart';
 
 final class JobApplicationRemoteDataSource {
@@ -28,8 +27,9 @@ final class JobApplicationRemoteDataSource {
     int page = 0,
   }) async {
     final query = <String, String>{'page': '$page', 'size': '100'};
-    if (search != null && search.trim().isNotEmpty)
+    if (search != null && search.trim().isNotEmpty) {
       query['search'] = search.trim();
+    }
     if (status != null) query['status'] = status.wireValue;
     final response = await _apiClient.get(
       'job-applications',

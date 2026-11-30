@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import '../../domain/entities/application_draft.dart';
 import '../../domain/entities/application_page.dart';
 import '../../domain/entities/job_application.dart';
-import '../../domain/repositories/job_application_repository.dart';
 import '../../domain/usecases/job_application_usecases.dart';
 
 final class JobApplicationViewModel extends ChangeNotifier {
@@ -128,10 +127,11 @@ final class JobApplicationViewModel extends ChangeNotifier {
       },
     );
     _isSaving = false;
-    if (saved)
+    if (saved) {
       await load();
-    else
+    } else {
       notifyListeners();
+    }
     return saved;
   }
 
@@ -146,10 +146,11 @@ final class JobApplicationViewModel extends ChangeNotifier {
         return false;
       },
     );
-    if (deleted)
+    if (deleted) {
       await load();
-    else
+    } else {
       notifyListeners();
+    }
     return deleted;
   }
 

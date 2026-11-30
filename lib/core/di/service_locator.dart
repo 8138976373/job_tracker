@@ -3,8 +3,9 @@ final class ServiceLocator {
   final Map<Type, Object> _instances = {};
 
   void registerSingleton<T extends Object>(T instance) {
-    if (_instances.containsKey(T))
+    if (_instances.containsKey(T)) {
       throw StateError('$T is already registered.');
+    }
     _instances[T] = instance;
   }
 
