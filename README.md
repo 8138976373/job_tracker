@@ -60,9 +60,4 @@ GitHub Actions runs `flutter analyze` and `flutter test` for pull requests and p
   <img src="screenshots/job_track.png" width="250" alt="Job List"/>
   <img src="screenshots/profile.png" width="250" alt="Profile"/>
 </p>
-
-### Job Details
-
-<p align="center">
-  <img src="screenshots/job_details.png" width="250" alt="Job Details"/>
-</p>
+>
