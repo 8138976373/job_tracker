@@ -58,7 +58,12 @@ final class ApiClient {
       final response = await dio.request<dynamic>(path,
           data: body,
           queryParameters: query,
-          options: Options(method: method));
+          options: Options(
+            method: method,
+            extra: path == 'auth/login' || path == 'auth/register'
+                ? const {'skipAuthRefresh': true}
+                : null,
+          ));
       return response.data;
     } on DioException catch (error) {
       throw _toApiException(error);

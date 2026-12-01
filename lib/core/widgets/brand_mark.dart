@@ -21,7 +21,7 @@ class BrandMark extends StatelessWidget {
       ),
       const SizedBox(width: 10),
       const Text(
-        'Jobtrail',
+        'Job Tracker',
         style: TextStyle(
           fontSize: 19,
           fontWeight: FontWeight.w800,

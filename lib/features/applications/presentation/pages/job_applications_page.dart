@@ -4,13 +4,19 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/section_title.dart';
 import '../../domain/entities/job_application.dart';
+import '../../../profile/presentation/providers/profile_view_model.dart';
 import '../providers/job_application_view_model.dart';
 import '../widgets/status_badge.dart';
 import 'job_application_form_page.dart';
 
 class JobApplicationsPage extends StatefulWidget {
-  const JobApplicationsPage({required this.viewModel, super.key});
+  const JobApplicationsPage({
+    required this.viewModel,
+    required this.profileViewModel,
+    super.key,
+  });
   final JobApplicationViewModel viewModel;
+  final ProfileViewModel profileViewModel;
 
   @override
   State<JobApplicationsPage> createState() => _JobApplicationsPageState();
@@ -36,6 +42,7 @@ class _JobApplicationsPageState extends State<JobApplicationsPage> {
       MaterialPageRoute(
         builder: (_) => JobApplicationFormPage(
           viewModel: widget.viewModel,
+          profileViewModel: widget.profileViewModel,
           application: item,
         ),
       ),
@@ -98,34 +105,6 @@ class _JobApplicationsPageState extends State<JobApplicationsPage> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Applications',
-                  style: TextStyle(
-                    fontSize: 29,
-                    letterSpacing: -1,
-                    fontWeight: FontWeight.w800,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ),
-              FilledButton.icon(
-                onPressed: () => _edit(null),
-                icon: const Icon(Icons.add_rounded),
-                label: const Text('Add role'),
-              ),
-            ],
-          ),
-          const SizedBox(height: 5),
-          Text(
-            '${viewModel.totalItems} opportunities you are tracking',
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 20),
           TextField(
             controller: _searchController,
             onChanged: viewModel.setSearch,

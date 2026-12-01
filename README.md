@@ -39,3 +39,7 @@ UI pages call presentation view models. View models call domain use cases throug
 
 Follow one request end to end: `JobApplicationViewModel` → use case → repository contract → remote data source → API model; then follow the Spring side from the controller through application service and domain port to the JPA adapter. Career profile data follows the same layers and is stored per account by the Java API (`GET`/`PUT /api/v1/profile`) in the `career_profile` table. Flyway migration `V2__create_career_profile.sql` creates the table.
 # job_tracker
+
+## CI/CD
+
+GitHub Actions runs `flutter analyze` and `flutter test` for pull requests and pushes to `main`. After checks pass on a push to `main` or a `v*` version tag, it builds the Flutter web Docker image and publishes it to GitHub Container Registry (`ghcr.io`). The image is served by Nginx and uses `/api/v1` as its API base path, which expects the API to be available on the same origin behind a reverse proxy. The first package publication may need to be enabled in the repository’s GitHub Packages settings.

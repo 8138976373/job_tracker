@@ -4,15 +4,18 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../domain/entities/application_draft.dart';
 import '../../domain/entities/job_application.dart';
+import '../../../profile/presentation/providers/profile_view_model.dart';
 import '../providers/job_application_view_model.dart';
 
 class JobApplicationFormPage extends StatefulWidget {
   const JobApplicationFormPage({
     required this.viewModel,
+    required this.profileViewModel,
     this.application,
     super.key,
   });
   final JobApplicationViewModel viewModel;
+  final ProfileViewModel profileViewModel;
   final JobApplication? application;
 
   @override
@@ -35,15 +38,31 @@ class _JobApplicationFormPageState extends State<JobApplicationFormPage> {
   void initState() {
     super.initState();
     final item = widget.application;
-    _position = TextEditingController(text: item?.position ?? '');
-    _company = TextEditingController(text: item?.company ?? '');
-    _location = TextEditingController(text: item?.location ?? '');
-    _experience = TextEditingController(text: item?.experience ?? '');
+    final profile = widget.profileViewModel.profile;
+    _position = TextEditingController(text: item?.position ?? profile.position);
+    _company = TextEditingController(text: item?.company ?? profile.company);
+    _location = TextEditingController(
+      text: item?.location ?? profile.currentLocation,
+    );
+    _experience = TextEditingController(
+      text: item?.experience ?? profile.experienceYears,
+    );
     _portal = TextEditingController(text: item?.portal ?? '');
     _link = TextEditingController(text: item?.jobLink ?? '');
     _notes = TextEditingController(text: item?.notes ?? '');
     _dateApplied = item?.dateApplied;
     _status = item?.status ?? ApplicationStatus.saved;
+    if (item == null) _loadProfileDefaults();
+  }
+
+  Future<void> _loadProfileDefaults() async {
+    await widget.profileViewModel.load();
+    if (!mounted) return;
+    final profile = widget.profileViewModel.profile;
+    if (_position.text.isEmpty) _position.text = profile.position;
+    if (_company.text.isEmpty) _company.text = profile.company;
+    if (_location.text.isEmpty) _location.text = profile.currentLocation;
+    if (_experience.text.isEmpty) _experience.text = profile.experienceYears;
   }
 
   @override

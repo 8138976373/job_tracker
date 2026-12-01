@@ -56,9 +56,9 @@ class _HomePageState extends State<HomePage> {
           Text(
             'Your next move, ${_capitalize(firstName)}.',
             style: const TextStyle(
-              fontSize: 28,
-              letterSpacing: -1,
-              fontWeight: FontWeight.w800,
+              fontSize: 24,
+              letterSpacing: -.5,
+              fontWeight: FontWeight.w700,
               color: AppColors.ink,
             ),
           ),
@@ -156,7 +156,7 @@ class _WelcomeCard extends StatelessWidget {
                 'One thoughtful step\nat a time.',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 24,
+                  fontSize: 20,
                   height: 1.12,
                   letterSpacing: -.8,
                   fontWeight: FontWeight.w800,
@@ -182,6 +182,7 @@ class _WelcomeCard extends StatelessWidget {
           'Keep your roles, conversations and next steps in one calm place.',
           style: TextStyle(
             color: Colors.white.withValues(alpha: .76),
+            fontSize: 14,
             height: 1.45,
           ),
         ),
@@ -198,6 +199,7 @@ class _WelcomeCard extends StatelessWidget {
               '$total ${total == 1 ? 'opportunity' : 'opportunities'} in your tracker',
               style: const TextStyle(
                 color: Colors.white,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -249,8 +251,8 @@ class _MetricCard extends StatelessWidget {
         Text(
           value,
           style: const TextStyle(
-            fontSize: 23,
-            fontWeight: FontWeight.w800,
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
             color: AppColors.ink,
           ),
         ),
@@ -259,7 +261,7 @@ class _MetricCard extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
             color: AppColors.muted,
           ),
@@ -298,6 +300,7 @@ class _RecentApplication extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: AppColors.ink,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
               ),

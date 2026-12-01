@@ -108,10 +108,10 @@ class _AppShellState extends State<_AppShell> {
       HomePage(
         viewModel: jobs,
         email: email,
-        onAdd: () => _openForm(context, jobs),
+        onAdd: () => _openForm(context, jobs, profile),
         onViewApplications: () => setState(() => _selectedIndex = 1),
       ),
-      JobApplicationsPage(viewModel: jobs),
+      JobApplicationsPage(viewModel: jobs, profileViewModel: profile),
       ProfilePage(viewModel: profile),
     ];
     return LayoutBuilder(
@@ -120,8 +120,12 @@ class _AppShellState extends State<_AppShell> {
         return Scaffold(
           appBar: AppBar(
             title: const Text(
-              'Jobtrail',
-              style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -.5),
+              'Job Tracker',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -.3,
+              ),
             ),
             actions: [
               if (wide)
@@ -201,7 +205,18 @@ class _AppShellState extends State<_AppShell> {
               ),
             ],
           ),
-          floatingActionButton: null,
+          floatingActionButton: _selectedIndex == 1
+              ? FloatingActionButton(
+                  onPressed: () => _openForm(context, jobs, profile),
+                  tooltip: 'Add application',
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Icon(Icons.add_rounded),
+                )
+              : null,
           bottomNavigationBar: wide
               ? null
               : NavigationBar(
@@ -234,10 +249,14 @@ class _AppShellState extends State<_AppShell> {
   Future<void> _openForm(
     BuildContext context,
     JobApplicationViewModel jobs,
+    ProfileViewModel profile,
   ) async {
     await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) => JobApplicationFormPage(viewModel: jobs),
+        builder: (_) => JobApplicationFormPage(
+          viewModel: jobs,
+          profileViewModel: profile,
+        ),
       ),
     );
   }
