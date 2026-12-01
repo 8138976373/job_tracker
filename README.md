@@ -43,3 +43,26 @@ Follow one request end to end: `JobApplicationViewModel` → use case → reposi
 ## CI/CD
 
 GitHub Actions runs `flutter analyze` and `flutter test` for pull requests and pushes to `main`. After checks pass on a push to `main` or a `v*` version tag, it builds the Flutter web Docker image and publishes it to GitHub Container Registry (`ghcr.io`). The image is served by Nginx and uses `/api/v1` as its API base path, which expects the API to be available on the same origin behind a reverse proxy. The first package publication may need to be enabled in the repository’s GitHub Packages settings.
+
+
+
+## 📱 Application Screenshots
+
+### Authentication
+<p align="center">
+  <img src="screenshots/login.png" width="250" alt="Login Screen"/>
+</p>
+
+### Main Application
+
+<p align="center">
+  <img src="screenshots/dashboard.png" width="250" alt="Dashboard"/>
+  <img src="screenshots/job_list.png" width="250" alt="Job List"/>
+  <img src="screenshots/profile.png" width="250" alt="Profile"/>
+</p>
+
+### Job Details
+
+<p align="center">
+  <img src="screenshots/job_details.png" width="250" alt="Job Details"/>
+</p>
