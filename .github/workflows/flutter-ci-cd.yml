@@ -20,7 +20,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.44.0
+          flutter-version: 3.50.1
           channel: stable
           cache: true
 
@@ -32,11 +32,22 @@ jobs:
 
       - name: Run tests
         run: |
-         if [ -d test ]; then
-          flutter test
-         else
-          echo "No test directory found. Skipping tests."
-         fi
+          if [ -d test ]; then
+            flutter test
+          else
+            echo "No test directory found. Skipping tests."
+          fi
+
+      - name: Build web app
+        run: flutter build web --release --dart-define=API_BASE_URL=/api/v1
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: build/web/
+          if-no-files-found: error
+          retention-days: 1
 
   publish-web-image:
     name: Build and publish web image
@@ -49,6 +60,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Download web build
+        uses: actions/download-artifact@v4
+        with:
+          name: web-build
+          path: build/web/
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -76,9 +93,6 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          build-args: |
-            FLUTTER_VERSION=3.50.1
-            API_BASE_URL=/api/v1
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
