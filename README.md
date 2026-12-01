@@ -51,6 +51,7 @@ GitHub Actions runs `flutter analyze` and `flutter test` for pull requests and p
 ### Authentication
 <p align="center">
   <img src="screenshots/login.png" width="250" alt="Login Screen"/>
+  <img src="screenshots/register.png" width="250" alt="Login Screen"/>
 </p>
 
 ### Main Application
