@@ -1,6 +1,6 @@
 # Pin Flutter so local containers, CI, and release builds use the same toolchain.
 FROM debian:bookworm-slim AS flutter-build
-ARG FLUTTER_VERSION=3.50.1
+ARG FLUTTER_VERSION=3.44.0
 ARG API_BASE_URL=/api/v1
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git unzip xz-utils zip libglu1-mesa && rm -rf /var/lib/apt/lists/*
