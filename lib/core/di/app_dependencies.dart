@@ -8,6 +8,11 @@ import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/authenticate.dart';
 import '../../features/auth/presentation/providers/auth_view_model.dart';
+import '../../features/interview/data/datasources/interview_remote_data_source.dart';
+import '../../features/interview/data/repositories/interview_repository_impl.dart';
+import '../../features/interview/domain/repositories/interview_repository.dart';
+import '../../features/interview/domain/usecases/get_interview_questions.dart';
+import '../../features/interview/presentation/providers/interview_view_model.dart';
 import '../../features/profile/data/datasources/profile_remote_data_source.dart';
 import '../../features/profile/data/repositories/profile_repository_impl.dart';
 import '../../features/profile/domain/repositories/profile_repository.dart';
@@ -90,6 +95,20 @@ final class AppDependencies {
       ProfileViewModel(
         getProfile: locator.get<GetCareerProfile>(),
         saveProfile: locator.get<SaveCareerProfile>(),
+      ),
+    );
+    locator.registerSingleton<InterviewRemoteDataSource>(
+      InterviewRemoteDataSource(locator.get<ApiClient>()),
+    );
+    locator.registerSingleton<InterviewRepository>(
+      InterviewRepositoryImpl(locator.get<InterviewRemoteDataSource>()),
+    );
+    locator.registerSingleton<GetInterviewQuestions>(
+      GetInterviewQuestions(locator.get<InterviewRepository>()),
+    );
+    locator.registerSingleton<InterviewViewModel>(
+      InterviewViewModel(
+        getQuestions: locator.get<GetInterviewQuestions>(),
       ),
     );
     return AppDependencies._(locator);

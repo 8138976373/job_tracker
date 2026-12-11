@@ -11,6 +11,8 @@ import '../features/auth/presentation/pages/login_page.dart';
 import '../features/auth/presentation/providers/auth_view_model.dart';
 import '../features/auth/domain/entities/auth_session.dart';
 import '../features/dashboard/presentation/pages/home_page.dart';
+import '../features/interview/presentation/pages/interview_prep_page.dart';
+import '../features/interview/presentation/providers/interview_view_model.dart';
 import '../features/profile/presentation/pages/profile_page.dart';
 import '../features/profile/presentation/providers/profile_view_model.dart';
 
@@ -102,6 +104,7 @@ class _AppShellState extends State<_AppShell> {
   Widget build(BuildContext context) {
     final auth = widget.dependencies.locator.get<AuthViewModel>();
     final jobs = widget.dependencies.locator.get<JobApplicationViewModel>();
+    final interview = widget.dependencies.locator.get<InterviewViewModel>();
     final profile = widget.dependencies.locator.get<ProfileViewModel>();
     final email = widget.session.email;
     final pages = [
@@ -112,6 +115,7 @@ class _AppShellState extends State<_AppShell> {
         onViewApplications: () => setState(() => _selectedIndex = 1),
       ),
       JobApplicationsPage(viewModel: jobs, profileViewModel: profile),
+      InterviewPrepPage(viewModel: interview),
       ProfilePage(viewModel: profile),
     ];
     return LayoutBuilder(
@@ -155,6 +159,7 @@ class _AppShellState extends State<_AppShell> {
               IconButton(
                 onPressed: () async {
                   jobs.reset();
+                  interview.reset();
                   await auth.signOut();
                 },
                 tooltip: 'Sign out',
@@ -181,6 +186,11 @@ class _AppShellState extends State<_AppShell> {
                       icon: Icon(Icons.work_outline_rounded),
                       selectedIcon: Icon(Icons.work_rounded),
                       label: Text('Applications'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.school_outlined),
+                      selectedIcon: Icon(Icons.school_rounded),
+                      label: Text('Learn Java'),
                     ),
                     NavigationRailDestination(
                       icon: Icon(Icons.person_outline_rounded),
@@ -233,6 +243,11 @@ class _AppShellState extends State<_AppShell> {
                       icon: Icon(Icons.work_outline_rounded),
                       selectedIcon: Icon(Icons.work_rounded),
                       label: 'Applications',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.school_outlined),
+                      selectedIcon: Icon(Icons.school_rounded),
+                      label: 'Learn Java',
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.person_outline_rounded),
